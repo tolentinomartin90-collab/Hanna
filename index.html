@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Hanna!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Righteous&family=Fredoka+One&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #8e44ad, #9b59b6, #a569bd, #bb8fce);
+            color: #fff;
+            font-family: 'Righteous', cursive;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            touch-action: manipulation; /* Better touch handling for Android */
+        }
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2em, 5vw, 3em); /* Responsive font size */
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        .puzzle {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+            max-width: 90vw; /* Mobile-friendly width */
+        }
+        .puzzle:hover {
+            transform: scale(1.05);
+        }
+        .puzzle p {
+            font-size: clamp(1em, 3vw, 1.2em); /* Responsive text */
+            margin-bottom: 10px;
+        }
+        input {
+            padding: 12px; /* Larger for touch */
+            font-size: 1em;
+            border: none;
+            border-radius: 5px;
+            margin: 10px;
+            background: rgba(255,255,255,0.8);
+            width: 80%; /* Wider for mobile */
+            max-width: 200px;
+        }
+        button {
+            padding: 12px 24px; /* Larger for touch */
+            font-size: 1em;
+            background: #e91e63;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            margin: 5px;
+        }
+        button:hover {
+            background: #c2185b;
+            transform: scale(1.1);
+        }
+        .hint-btn {
+            background: #4caf50;
+        }
+        .hint-btn:hover {
+            background: #388e3c;
+        }
+        #message {
+            display: none;
+            font-size: clamp(1.2em, 4vw, 1.5em); /* Responsive */
+            line-height: 1.6;
+            margin-top: 20px;
+            animation: fadeIn 2s;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+            max-width: 90vw;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ffd700;
+            animation: fall 3s linear infinite;
+        }
+        @keyframes fall {
+            to { transform: translateY(100vh); }
+        }
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #ff5722;
+            border-radius: 50%;
+            animation: explode 2s ease-out infinite;
+        }
+        @keyframes explode {
+            0% { transform: scale(0); opacity: 1; }
+            50% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+        .progress {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Happy Birthday, Hanna!</h1>
+    <div class="progress">Level: <span id="level">1</span>/6</div>
+    <div id="puzzle1" class="puzzle">
+        <p>Level 1: Solve for x: 2x + 3 = 11</p>
+        <input type="number" id="answer1" placeholder="Enter x">
+        <button onclick="checkAnswer(1)">Submit</button>
+        <button class="hint-btn" onclick="showHint(1)">Hint</button>
+    </div>
+    <div id="puzzle2" class="puzzle" style="display: none;">
+        <p>Level 2: Solve for x: x² - 5x + 6 = 0 (one root)</p>
+        <input type="number" id="answer2" placeholder="Enter x">
+        <button onclick="checkAnswer(2)">Submit</button>
+        <button class="hint-btn" onclick="showHint(2)">Hint</button>
+    </div>
+    <div id="puzzle3" class="puzzle" style="display: none;">
+        <p>Level 3: Solve for x: (x + 2)/3 = 5</p>
+        <input type="number" id="answer3" placeholder="Enter x">
+        <button onclick="checkAnswer(3)">Submit</button>
+        <button class="hint-btn" onclick="showHint(3)">Hint</button>
+    </div>
+    <div id="puzzle4" class="puzzle" style="display: none;">
+        <p>Level 4: Solve for x: 2x² - 3x - 2 = 0 (one root)</p>
+        <input type="number" id="answer4" placeholder="Enter x">
+        <button onclick="checkAnswer(4)">Submit</button>
+        <button class="hint-btn" onclick="showHint(4)">Hint</button>
+    </div>
+    <div id="puzzle5" class="puzzle" style="display: none;">
+        <p>Level 5: Solve the system: 2x + y = 5, x - y = 1 (find x)</p>
+        <input type="number" id="answer5" placeholder="Enter x">
+        <button onclick="checkAnswer(5)">Submit</button>
+        <button class="hint-btn" onclick="showHint(5)">Hint</button>
+    </div>
+    <div id="puzzle6" class="puzzle" style="display: none;">
+        <p>Level 6: Solve for θ (in degrees): sin(θ) = 0.5 (one angle)</p>
+        <input type="number" id="answer6" placeholder="Enter θ">
+        <button onclick="checkAnswer(6)">Submit</button>
+        <button class="hint-btn" onclick="showHint(6)">Hint</button>
+    </div>
+    <div id="message">
+        <p>Dear Hanna,</p>
+        <p>On this special day, I want to celebrate the amazing person you are. Your kindness, creativity, and infectious laughter light up every room you enter. You've overcome challenges with grace and strength, inspiring everyone around you. May this birthday bring you joy, adventure, and all the dreams you've ever wished for. Remember, you're not just turning another year older—you're becoming wiser, more beautiful, and even more unstoppable. Here's to new beginnings, unforgettable memories, and a future filled with love and success. You deserve the world, Hanna. Happy Birthday!</p>
+        <p>With all my love,</p>
+        <p>Your Secret Admirer</p>
+    </div>
+
+    <script>
+        let currentLevel = 1;
+        function checkAnswer(level) {
+            let answer;
+            if (level === 1) {
+                answer = document.getElementById('answer1').value;
+                if (parseInt(answer) === 4) {
+                    nextLevel(2);
+                } else {
+                    alert('Oops! Try again.');
+                }
+            } else if (level === 2) {
+                answer = document.getElementById('answer2').value;
+                if (parseInt(answer) === 2 || parseInt(answer) === 3) {
+                    nextLevel(3);
+                } else {
+                    alert('Oops! Try again.');
+                }
+            } else if (level === 3) {
+                answer = document.getElementById('answer3').value;
+                if (parseInt(answer) === 13) {
+                    nextLevel(4);
+                } else {
+                    alert('Oops! Try again.');
+                }
+            } else if (level === 4) {
+                answer = document.getElementById('answer4').value;
+                if (parseFloat(answer) === 2 || parseFloat(answer) === -0.5) {
+                    nextLevel(5);
+                } else {
+                    alert('Oops! Try again.');
+                }
+            } else if (level === 5) {
+                answer = document.getElementById('answer5').value;
+                if (parseInt(answer) === 2) {
+                    nextLevel(6);
+                } else {
+                    alert('Oops! Try again.');
+                }
+            } else if (level === 6) {
+                answer = document.getElementById('answer6').value;
+                if (parseInt(answer) === 30 || parseInt(answer) === 150) {
+                    document.getElementById('puzzle6').style.display = 'none';
+                    document.getElementById('message').style.display = 'block';
+                    // Add confetti and fireworks
+                    for (let i = 0; i < 50; i++) {
+                        const confetti = document.createElement('div');
+                        confetti.className = 'confetti';
+                        confetti.style.left = Math.random() * 100 + 'vw';
+                        confetti.style.animationDelay = Math.random() * 3 + 's';
+                        document.body.appendChild(confetti);
+                        setTimeout(() => confetti.remove(), 3000);
+                    }
+                    for (let i = 0; i < 20; i++) {
+                        const firework = document.createElement('div');
+                        firework.className = 'firework';
+                        firework.style.left = Math.random() * 100 + 'vw';
+                        firework.style.top = Math.random() * 50 + 'vh';
+                        firework.style.animationDelay = Math.random() * 2 + 's';
+                        document.body.appendChild(firework);
+                        setTimeout(() => firework.remove(), 2000);
+                    }
+                } else {
+                    alert('Oops! Try again.');
+                }
+            }
+        }
+        function nextLevel(next) {
+            document.getElementById('puzzle' + currentLevel).style.display = 'none';
+            currentLevel = next;
+            document.getElementById('level').textContent = currentLevel;
+            document.getElementById('puzzle' + currentLevel).style.display = 'block';
+        }
+        function showHint(level) {
+            const hints = {
+                1: "Subtract 3 from both sides, then divide by 2.",
+                2: "Factor as (x-2)(x-3)=0.",
+                3: "Multiply both sides by 3, then subtract 2.",
+                4: "Use quadratic formula: x = [3 ± √(9+16)]/4.",
+                5: "Add the equations: 3x = 6, so x=2.",
+                6: "Inverse sin of 0.5 is 30° or 150°."
+            };
+            alert("Hint: " + hints[level]);
+        }
+    </script>
+</body>
+</html>
